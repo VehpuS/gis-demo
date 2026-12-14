@@ -71,8 +71,12 @@ async def load_ogc_seeds(
                         licence=seed.get("licence"),
                         attribution=seed.get("attribution"),
                         attribution_url=seed.get("attribution_url"),
+                        max_rps=seed.get("max_rps"),
+                        max_concurrency=seed.get("max_concurrency"),
                     )
-                    catalog.import_layers(session, source, parsed, wanted)
+                    for layer in catalog.import_layers(session, source, parsed, wanted):
+                        if layer.name in seed.get("legends", {}):
+                            layer.legend = seed["legends"][layer.name]
 
             await run_in_threadpool(_store)
             report.loaded.append(slug)

@@ -72,3 +72,33 @@ def test_deleting_source_deletes_its_layers(tmp_path):
         s.delete(s.get(Source, "s"))
     with sessions() as s:
         assert s.get(Layer, "s:a") is None
+
+
+def test_older_catalog_gains_new_columns(tmp_path):
+    import sqlite3
+
+    path = tmp_path / "old.sqlite"
+    with sqlite3.connect(path) as conn:  # catalog as created before legends and source limits
+        conn.execute(
+            "CREATE TABLE sources (id VARCHAR(100) PRIMARY KEY, kind VARCHAR(16), "
+            "url TEXT UNIQUE, title TEXT, version VARCHAR(16), licence TEXT, "
+            "attribution TEXT, attribution_url TEXT, capabilities_xml TEXT, "
+            "fetched_at DATETIME)"
+        )
+        conn.execute(
+            "CREATE TABLE layers (id VARCHAR(300) PRIMARY KEY, source_kind VARCHAR(16), "
+            "source_id VARCHAR(100), name TEXT, title TEXT, abstract TEXT, west FLOAT, "
+            "south FLOAT, east FLOAT, north FLOAT, crs JSON, formats JSON, styles JSON, "
+            "tile_matrix_sets JSON, time JSON, value_min FLOAT, value_max FLOAT, "
+            "unit TEXT, licence TEXT, attribution TEXT, attribution_url TEXT, "
+            "connection JSON, updated_at DATETIME)"
+        )
+        conn.execute(
+            "INSERT INTO layers (id, source_kind, name, title, crs, formats, styles, "
+            "tile_matrix_sets, connection) VALUES ('a', 'wms', 'a', 'A', '[]', '[]', "
+            "'[]', '[]', '{}')"
+        )
+    sessions = make_sessionmaker(make_engine(f"sqlite:///{path}"))
+    with sessions() as s:
+        layer = s.get(Layer, "a")
+        assert layer.legend is None and layer.title == "A"

@@ -25,6 +25,17 @@ class Settings(BaseSettings):
     seeds_file: Path | None = None
     #: Timeout in seconds for fetching remote capabilities documents.
     http_timeout: float = 30.0
+    #: Directory of the on-disk tile cache.
+    tile_cache_dir: Path = DEFAULT_DATA_DIR / "tile-cache"
+    #: Seconds a fetched remote tile stays in the cache.
+    tile_cache_ttl: int = 24 * 3600
+    #: Default politeness limits per remote host (sources can override).
+    upstream_rps: float = 10.0
+    upstream_concurrency: int = 4
+    #: Timeout in seconds for one upstream tile or map request.
+    tile_timeout: float = 20.0
+    #: Most source tiles one output tile may need (guards against huge mosaics).
+    max_source_tiles: int = 16
     #: Largest raster shape read when computing metadata for seeded Terracotta datasets.
     metadata_max_shape: tuple[int, int] = (1024, 1024)
 

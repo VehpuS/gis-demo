@@ -39,6 +39,24 @@ class ParsedLayer:
 
 
 @dataclass
+class TileMatrix:
+    id: str
+    scale_denominator: float
+    top_left: tuple[float, float]  # (x, y) in the matrix set's CRS, easting/longitude first
+    tile_width: int
+    tile_height: int
+    matrix_width: int
+    matrix_height: int
+
+
+@dataclass
+class TileMatrixSet:
+    id: str
+    crs: str  # normalised, e.g. "EPSG:3857"
+    matrices: list[TileMatrix]
+
+
+@dataclass
 class ParsedService:
     kind: str  # "wms" | "wmts"
     version: str
@@ -46,6 +64,7 @@ class ParsedService:
     provider: str | None
     licence: str | None
     layers: dict[str, ParsedLayer] = field(default_factory=dict)
+    tile_matrix_sets: dict[str, TileMatrixSet] = field(default_factory=dict)
 
 
 _NONE_VALUES = {"", "none", "no conditions apply", "n/a", "unknown"}
@@ -216,6 +235,28 @@ def _parse_wmts(xml: str, service_url: str) -> ParsedService:
         )
     except KeyError:
         kvp_url = None
+
+    for tms_id, tms in wmts.tilematrixsets.items():
+        crs = _crs_code(tms.crs) or ""
+        # URN EPSG:4326 means latitude first; CRS84 and projected CRSs are easting first.
+        lat_first = crs == "EPSG:4326" and "EPSG" in (tms.crs or "").upper()
+        matrices = []
+        for m in tms.tilematrix.values():
+            x0, y0 = m.topleftcorner
+            matrices.append(
+                TileMatrix(
+                    id=m.identifier,
+                    scale_denominator=float(m.scaledenominator),
+                    top_left=(y0, x0) if lat_first else (x0, y0),
+                    tile_width=int(m.tilewidth),
+                    tile_height=int(m.tileheight),
+                    matrix_width=int(m.matrixwidth),
+                    matrix_height=int(m.matrixheight),
+                )
+            )
+        if "CRS84" in (tms.crs or "").upper():
+            crs = "EPSG:4326"
+        service.tile_matrix_sets[tms_id] = TileMatrixSet(id=tms_id, crs=crs, matrices=matrices)
 
     for name, layer in wmts.contents.items():
         tms_ids = list(layer.tilematrixsetlinks.keys())

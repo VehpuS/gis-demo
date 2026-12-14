@@ -31,6 +31,22 @@ class LayerOut(BaseModel):
     attribution: str | None
     attribution_url: str | None
     connection: dict[str, Any]
+    legend: dict[str, Any] | None = None
+
+
+class LegendEntry(BaseModel):
+    rgb: tuple[int, int, int]
+    value: float
+
+
+class LegendIn(BaseModel):
+    """Either explicit colour entries, or a Terracotta colormap name stretched over a range."""
+
+    entries: list[LegendEntry] | None = None
+    tolerance: int = Field(0, ge=0, le=64, description="Max per-channel colour difference")
+    colormap: str | None = None
+    range: tuple[float, float] | None = None
+    unit: str | None = None
 
 
 class LayerPage(BaseModel):
@@ -46,6 +62,8 @@ class SourceIn(BaseModel):
     licence: str | None = None
     attribution: str | None = None
     attribution_url: str | None = None
+    max_rps: float | None = Field(None, gt=0, le=100)
+    max_concurrency: int | None = Field(None, ge=1, le=32)
 
 
 class LayerPreview(BaseModel):

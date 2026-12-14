@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
-from sqlalchemy import JSON, Float, ForeignKey, String, Text, create_engine, event
+from sqlalchemy import JSON, Float, ForeignKey, String, Text, create_engine, event, inspect, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, sessionmaker
 
@@ -31,6 +31,9 @@ class Source(Base):
     licence: Mapped[str | None] = mapped_column(Text)
     attribution: Mapped[str | None] = mapped_column(Text)
     attribution_url: Mapped[str | None] = mapped_column(Text)
+    #: Upstream politeness limits; None means the server-wide defaults.
+    max_rps: Mapped[float | None] = mapped_column(Float)
+    max_concurrency: Mapped[int | None] = mapped_column()
     #: Raw capabilities document, kept so layers can be imported without refetching.
     capabilities_xml: Mapped[str] = mapped_column(Text)
     fetched_at: Mapped[datetime] = mapped_column(default=_now)
@@ -68,6 +71,8 @@ class Layer(Base):
     licence: Mapped[str | None] = mapped_column(Text)
     attribution: Mapped[str | None] = mapped_column(Text)
     attribution_url: Mapped[str | None] = mapped_column(Text)
+    #: Colour legend for decoding rendered colours back to values (see ``bridge.Legend``).
+    legend: Mapped[dict[str, Any] | None] = mapped_column(JSON(none_as_null=True))
     #: How to reach the data: service URL and version, KVP or REST templates, Terracotta keys.
     connection: Mapped[dict[str, Any]] = mapped_column(default=dict)
     updated_at: Mapped[datetime] = mapped_column(default=_now, onupdate=_now)
@@ -98,7 +103,32 @@ def make_engine(url: str) -> Engine:
             dbapi_conn.execute("PRAGMA foreign_keys=ON")
 
     Base.metadata.create_all(engine)
+    add_missing_columns(engine)
     return engine
+
+
+def add_missing_columns(engine: Engine) -> list[str]:
+    """Additive schema upgrade: add nullable columns that newer code defines.
+
+    The catalog only ever gains optional columns, so this stands in for a migration tool. A
+    change that renames or drops columns should introduce Alembic instead.
+    """
+    inspector = inspect(engine)
+    added = []
+    with engine.begin() as conn:
+        for table in Base.metadata.sorted_tables:
+            existing = {c["name"] for c in inspector.get_columns(table.name)}
+            for column in table.columns:
+                if column.name in existing:
+                    continue
+                if not column.nullable:
+                    raise RuntimeError(
+                        f"Cannot add required column {table.name}.{column.name} automatically"
+                    )
+                ddl = column.type.compile(dialect=engine.dialect)
+                conn.execute(text(f'ALTER TABLE {table.name} ADD COLUMN "{column.name}" {ddl}'))
+                added.append(f"{table.name}.{column.name}")
+    return added
 
 
 def make_sessionmaker(engine: Engine) -> sessionmaker:

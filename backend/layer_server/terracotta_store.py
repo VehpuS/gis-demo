@@ -14,7 +14,11 @@ def configure(db_path: Path, key_names: Sequence[str]) -> TerracottaDriver:
     """Point Terracotta at ``db_path``, creating the database if it does not exist."""
     db_path = Path(db_path)
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    terracotta.update_settings(DRIVER_PATH=str(db_path), DRIVER_PROVIDER="sqlite")
+    # Tiles are rendered from FastAPI's thread pool; forking a process pool from a
+    # multi-threaded server risks deadlocks, so Terracotta reads in-process.
+    terracotta.update_settings(
+        DRIVER_PATH=str(db_path), DRIVER_PROVIDER="sqlite", USE_MULTIPROCESSING=False
+    )
     driver = terracotta.get_driver(str(db_path), provider="sqlite")
     if not db_path.exists():
         driver.create(list(key_names))
