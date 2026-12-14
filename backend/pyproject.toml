@@ -11,17 +11,40 @@ requires-python = ">=3.10"
 dependencies = [
     # Pinned to a commit on the VehpuS/terracotta fork. See docs/terracotta-fork.md.
     "terracotta @ git+https://github.com/VehpuS/terracotta.git@6db38d5873cde5ebabe47338a1f61ddc788eada6",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "a2wsgi>=1.10",
+    "httpx>=0.27",
+    "OWSLib>=0.31",
+    "lxml>=5",
+    "PyYAML>=6",
+    "SQLAlchemy>=2.0",
+    "pydantic-settings>=2.4",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "respx>=0.21", "ruff>=0.6"]
+
+[project.scripts]
+layer-server = "layer_server.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["layer_server*"]
 
+[tool.setuptools.package-data]
+layer_server = ["seeds/*.yaml"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
+markers = ["network: needs internet access to the seeded public services"]
+addopts = "-m 'not network'"
 
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
