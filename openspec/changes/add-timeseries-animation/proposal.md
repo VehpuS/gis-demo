@@ -25,7 +25,7 @@ turns a map viewer into a research tool.
 
 ### Modified Capabilities
 
-None (extends `cross-source-compute` and `studio-ui`, not yet archived).
+None (extends `cross-source-compute` and `map-workbench`, not yet archived).
 
 ## Impact
 

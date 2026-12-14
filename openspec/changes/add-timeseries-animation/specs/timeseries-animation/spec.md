@@ -8,7 +8,7 @@ change as an animation, and chart values over time at a location.
 ## ADDED Requirements
 
 ### Requirement: Shared timeline
-The studio SHALL have one current map time that applies to every visible time-enabled layer,
+The map workbench SHALL have one current map time that applies to every visible time-enabled layer,
 expression and annotation, with the timeline range covering the union of their time extents.
 
 #### Scenario: Two layers move together

@@ -1,9 +1,9 @@
 # Tasks
 
-## 1. Studio package skeleton
+## 1. Layer server package skeleton
 
-- [ ] 1.1 Create `backend/studio/app.py` with `create_app()` that builds the studio Flask app (blueprint under `/api`, `/api/health` route) and mounts Terracotta's own `create_app()` at `/tc` via Werkzeug `DispatcherMiddleware`; verify with a pytest using Flask's test client
-- [ ] 1.2 Add OWSLib and PyYAML to `backend/pyproject.toml` and a `studio serve` CLI entry; verify `studio serve` starts and serves both `/tc/datasets` and `/api/health`
+- [ ] 1.1 Create `backend/layer_server/app.py` with `create_app()` that builds the layer server Flask app (blueprint under `/api`, `/api/health` route) and mounts Terracotta's own `create_app()` at `/tc` via Werkzeug `DispatcherMiddleware`; verify with a pytest using Flask's test client
+- [ ] 1.2 Add OWSLib and PyYAML to `backend/pyproject.toml` and a `layer-server serve` CLI entry; verify `layer-server serve` starts and serves both `/tc/datasets` and `/api/health`
 
 ## 2. Catalog model and store
 
@@ -18,7 +18,7 @@
 ## 4. Terracotta sync and seeds
 
 - [ ] 4.1 Sync Terracotta datasets into the catalog on start and via `POST /api/refresh`; verify a newly ingested test raster appears
-- [ ] 4.2 Add `backend/studio/seeds/sources.yaml` (NASA GIBS WMTS, EMODnet Bathymetry WMS, Copernicus DEM COG, ESA WorldCover COG) loaded idempotently; verify a second start does not duplicate layers
+- [ ] 4.2 Add `backend/layer_server/seeds/sources.yaml` (NASA GIBS WMTS, EMODnet Bathymetry WMS, Copernicus DEM COG, ESA WorldCover COG) loaded idempotently; verify a second start does not duplicate layers
 
 ## 5. Docs
 

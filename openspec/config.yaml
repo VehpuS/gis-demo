@@ -12,10 +12,10 @@ context: |
     backend/pyproject.toml. The fork stays close to DHI/terracotta. A change that needs Terracotta
     core goes on a fork branch, the demo pins that commit, and the branch is offered upstream as
     a PR. Never vendor or copy Terracotta code into this repo. See docs/terracotta-fork.md.
-  - The studio app mounts Terracotta's unmodified Flask app at /tc; studio endpoints live at /api.
+  - The layer server app mounts Terracotta's unmodified Flask app at /tc; layer server endpoints live at /api.
   - Only free, openly licensed data sources with no API key requirement for the default demo.
     Every remote source records its licence and attribution, shown in the UI.
-  - Backend: Python 3.10+ in backend/ (package `studio`). Frontend: React + TypeScript + Vite +
+  - Backend: Python 3.10+ in backend/ (package `layer_server`). Frontend: React + TypeScript + Vite +
     deck.gl 9.x with a MapLibre basemap in frontend/.
   - Runs locally with one `docker compose up`; a public hosted deployment is a later concern.
 

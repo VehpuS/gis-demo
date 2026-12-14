@@ -11,7 +11,7 @@ height look like against land cover, where do flood masks miss levees visible in
 - Point cloud layers in the catalog, streamed from Cloud Optimized Point Cloud (COPC) and Entwine
   (EPT) sources, starting with USGS 3DEP (AWS Open Data, Planetary Computer COPC) and, where
   available, national programmes such as the Dutch AHN.
-- 3D view mode in the studio: terrain from a DEM, raster layers draped on it, point clouds rendered
+- 3D view mode in the map workbench: terrain from a DEM, raster layers draped on it, point clouds rendered
   with level of detail.
 - Point colouring by elevation, classification, intensity, return number, or by sampling any raster
   layer or expression at each point.
@@ -27,7 +27,7 @@ height look like against land cover, where do flood masks miss levees visible in
 
 ### Modified Capabilities
 
-None (extends `layer-catalog` and `studio-ui`, not yet archived).
+None (extends `layer-catalog` and `map-workbench`, not yet archived).
 
 ## Impact
 

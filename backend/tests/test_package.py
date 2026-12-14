@@ -1,8 +1,8 @@
-import studio
+import layer_server
 
 
 def test_package_imports():
-    assert studio.__version__
+    assert layer_server.__version__
 
 
 def test_terracotta_dependency_installed():

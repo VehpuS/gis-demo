@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The studio UI is the browser application where users discover layers from all catalog sources,
+The map workbench is the browser application where users discover layers from all catalog sources,
 compose and style them on a map, compute derived layers, inspect values and share what they built.
 
 ## ADDED Requirements
@@ -60,7 +60,7 @@ The UI SHALL encode view, layer stack, styles and expressions in the URL so that
 restores the same map, and SHALL always show attribution for every visible source.
 
 #### Scenario: Open a shared link
-- **WHEN** another person opens a copied studio URL
+- **WHEN** another person opens a copied workbench URL
 - **THEN** they see the same view, layers, styles and expression results, with attributions shown
 
 ### Requirement: Basemap customization

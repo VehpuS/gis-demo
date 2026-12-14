@@ -6,7 +6,7 @@ Suggested order for applying the OpenSpec changes. Each phase is usable on its o
 |---|---|---|
 | 1 | `add-layer-catalog` | none |
 | 1 | `add-ogc-raster-bridge` | catalog |
-| 1 | `add-studio-frontend` (incl. basemap customization) | catalog, bridge |
+| 1 | `add-map-workbench` (incl. basemap customization) | catalog, bridge |
 | 2 | `add-cross-source-compute` | catalog, bridge |
 | 2 | `add-vector-sources` | catalog, compute (for zonal stats) |
 | 3 | `add-timeseries-animation` | compute, frontend |

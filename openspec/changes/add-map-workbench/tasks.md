@@ -3,7 +3,7 @@
 ## 1. App skeleton
 
 - [ ] 1.1 Scaffold `frontend/` (Vite, React, TS, ESLint) with deck.gl + MapLibre basemap; verify `npm run build` and a Playwright smoke test that the map renders
-- [ ] 1.2 Serve the built app from the studio backend and add a docker compose file; verify `docker compose up` serves the UI and API on one port
+- [ ] 1.2 Serve the built app from the layer server and add a docker compose file; verify `docker compose up` serves the UI and API on one port
 
 ## 2. Catalog and sources
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The layer catalog is the single registry of every raster layer the studio can show, whether
+The layer catalog is the single registry of every raster layer the layer server can show, whether
 served by Terracotta or by a remote WMS/WMTS server, with the metadata needed to display,
 attribute and compute on it.
 
@@ -56,9 +56,9 @@ the capabilities document's values or fail if none are available and none are su
 - **THEN** registration is rejected with an error asking for licence and attribution
 
 ### Requirement: Curated default sources
-On first start the studio SHALL load a curated seed list of free, key-less sources so the demo is
+On first start the layer server SHALL load a curated seed list of free, key-less sources so the demo is
 useful without configuration, and SHALL not duplicate them on later starts.
 
 #### Scenario: Fresh install
-- **WHEN** the studio starts against an empty catalog
+- **WHEN** the layer server starts against an empty catalog
 - **THEN** the seed layers are present and each one resolves to a reachable source

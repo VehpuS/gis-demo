@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Map export lets users take the map and its data out of the studio as print-quality images,
+Map export lets users take the map and its data out of the map workbench as print-quality images,
 animations, and standard geospatial files.
 
 ## ADDED Requirements

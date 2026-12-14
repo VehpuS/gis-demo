@@ -32,7 +32,7 @@ pip install -e ../terracotta
 5. Once upstream merges it, sync the fork's `main` and move the pin back to a `main` commit.
 
 If upstream declines, keep the branch in the fork, rebase it on `main` when syncing, and keep the
-pin on it. Prefer solving things in the studio layer first; only go to Terracotta when the change is
+pin on it. Prefer solving things in the layer server first; only go to Terracotta when the change is
 clearly useful beyond this demo.
 
 ## Syncing the fork

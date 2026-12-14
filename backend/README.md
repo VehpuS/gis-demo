@@ -1,6 +1,6 @@
-# Studio backend
+# Layer server (backend)
 
-Python package `studio`. It serves the studio API under `/api` and mounts Terracotta's own app
+Python package `layer_server`. It serves the layer server API under `/api` and mounts Terracotta's own app
 under `/tc`. Terracotta comes from the VehpuS/terracotta fork, pinned in `pyproject.toml`
 (see `../docs/terracotta-fork.md`).
 

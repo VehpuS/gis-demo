@@ -11,7 +11,7 @@ features something personal to carry.
 - Drawing tools: point, line, polygon, rectangle, circle, freehand, and text labels.
 - Annotation properties: title, note (Markdown), colour, stroke, fill, icon, and optional time.
 - Edit, move, delete, undo/redo; snapping to visible vector features.
-- Annotations stored as named collections in the studio backend, listed in the catalog as vector
+- Annotations stored as named collections in the layer server, listed in the catalog as vector
   layers, shareable by link and exportable as GeoJSON.
 - Measurement readouts (length, area, bearing) while drawing.
 

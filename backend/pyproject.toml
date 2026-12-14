@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "studio"
+name = "layer-server"
 version = "0.0.1"
-description = "Federated Layer Studio backend: catalog, OGC bridge and compute on top of Terracotta"
+description = "Layer server for the GIS demo: catalog, OGC bridge and compute over Terracotta and remote sources"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -17,7 +17,7 @@ dependencies = [
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.setuptools.packages.find]
-include = ["studio*"]
+include = ["layer_server*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

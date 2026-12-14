@@ -3,14 +3,14 @@
 ## Why
 
 Terracotta's `/compute` evaluates safe numpy expressions, but only over datasets in its own store.
-The studio's headline feature is band math across sources: a local COG minus a decoded WMTS
+The demo's headline feature is band math across sources: a local COG minus a decoded WMTS
 product, a DEM threshold masked by a land cover WMS, evaluated live per tile.
 
 ## What Changes
 
 - Expression endpoint `/api/compute/{z}/{x}/{y}.png?expr=...&vars=...` where variables bind
   to any catalog layer id (Terracotta or remote via the raster bridge) plus optional band and time.
-- Reuses Terracotta's safe expression evaluator unchanged; the studio resolves variables to arrays
+- Reuses Terracotta's safe expression evaluator unchanged; the layer server resolves variables to arrays
   on the tile grid first.
 - Output styling: colormap, stretch range, and optional classification breaks.
 - Saved expressions ("derived layers") stored in the catalog, so they can be listed, shared by id
@@ -30,6 +30,6 @@ None. Depends on `layer-catalog` and `ogc-raster-bridge`.
 
 ## Impact
 
-- New studio module; imports `terracotta.expressions` (no edits to it).
+- New `layer_server` module; imports `terracotta.expressions` (no edits to it).
 - Load on remote servers grows with the number of variables per expression; covered by the
   bridge's cache and rate limits.

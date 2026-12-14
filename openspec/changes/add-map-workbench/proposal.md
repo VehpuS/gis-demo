@@ -2,13 +2,13 @@
 
 ## Why
 
-The demo is only as convincing as what people see. A Deck.gl studio UI turns the catalog, raster
+The demo is only as convincing as what people see. A Deck.gl map workbench turns the catalog, raster
 bridge and cross-source compute into something a visitor can explore in a minute: browse layers
 from many servers, stack and style them, write an expression, and watch the map update.
 
 ## What Changes
 
-- New `frontend/` app (React + TypeScript + Vite + deck.gl 9) served by the studio backend
+- New `frontend/` app (React + TypeScript + Vite + deck.gl 9) served by the layer server
   in production and by Vite in development.
 - Catalog browser: search, filter by kind/area/time, layer details with licence and attribution,
   and "add a source" from a capabilities URL.
@@ -26,7 +26,7 @@ from many servers, stack and style them, write an expression, and watch the map 
 ## Capabilities
 
 ### New Capabilities
-- `studio-ui`: The browser application for discovering, composing, styling, computing on and
+- `map-workbench`: The browser application for discovering, composing, styling, computing on and
   sharing map layers.
 
 ### Modified Capabilities
@@ -36,4 +36,4 @@ None. Depends on `layer-catalog`, `ogc-raster-bridge` and `cross-source-compute`
 ## Impact
 
 - New Node toolchain under `frontend/`; CI job for lint, type check and build.
-- A root `docker-compose.yml` runs the studio (backend serving the built frontend) on one port.
+- A root `docker-compose.yml` runs the demo (backend serving the built frontend) on one port.

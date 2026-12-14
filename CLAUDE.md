@@ -4,5 +4,5 @@
   `openspec/changes/` before implementing; use the openspec skills to apply and archive changes.
 - Terracotta is a pinned dependency from the VehpuS/terracotta fork. Do not copy Terracotta code
   here. If a change needs Terracotta core, follow `docs/terracotta-fork.md`.
-- Studio endpoints live under `/api`; Terracotta's unmodified app is mounted at `/tc`.
+- Layer server (`backend/`, package `layer_server`) endpoints live under `/api`; Terracotta's unmodified app is mounted at `/tc`.
 - Default data sources must be free, openly licensed and need no API key, with attribution recorded.

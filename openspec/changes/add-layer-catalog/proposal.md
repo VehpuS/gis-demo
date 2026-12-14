@@ -2,15 +2,15 @@
 
 ## Why
 
-Terracotta only knows about rasters it has ingested. The studio needs a single catalog where a
+Terracotta only knows about rasters it has ingested. The layer server needs a single catalog where a
 Terracotta COG and a remote WMS/WMTS layer are peers: listed, searched, described and attributed
 the same way, so every later feature (rendering, styling, cross-source compute) can treat
 "a layer" uniformly.
 
 ## What Changes
 
-- New `studio` Python package in `backend/` that composes the Terracotta Flask app (installed from
-  the VehpuS/terracotta fork as a pinned dependency) with the studio API.
+- New `layer_server` Python package in `backend/` that composes the Terracotta Flask app (installed from
+  the VehpuS/terracotta fork as a pinned dependency) with the layer server API.
 - Catalog store for layer records: id, title, source kind (`terracotta`, `wms`, `wmts`),
   connection details, bounds, CRS support, time dimension, value range, licence and attribution.
 - Source registration from a WMS/WMTS GetCapabilities URL: parse and import selected layers.
@@ -31,6 +31,6 @@ None.
 
 ## Impact
 
-- New package `backend/studio/` and its tests; new dependency `OWSLib` for capabilities parsing.
-- New catalog tables in the studio database (separate from Terracotta's metadata store).
+- New package `backend/layer_server/` and its tests; new dependency `OWSLib` for capabilities parsing.
+- New catalog tables in the layer server database (separate from Terracotta's metadata store).
 - No changes to Terracotta; its endpoints are served unchanged under `/tc`.

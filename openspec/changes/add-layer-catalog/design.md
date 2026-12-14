@@ -17,18 +17,18 @@ notion of remote layers. See proposal.md for motivation.
 
 ## Decisions
 
-- **Compose Terracotta as a dependency.** `studio.app.create_app()` builds its own Flask app
-  with a `studio` blueprint under `/api`, and mounts Terracotta's unmodified `create_app()` at
+- **Compose Terracotta as a dependency.** `layer_server.app.create_app()` builds its own Flask app
+  with a `layer_server` blueprint under `/api`, and mounts Terracotta's unmodified `create_app()` at
   `/tc` with Werkzeug `DispatcherMiddleware`. Terracotta keeps its own config, error handlers and
   OpenAPI spec, and the two apps never share Flask globals. Alternatives: registering Terracotta's
-  blueprints on the studio app (couples us to its internals), or a separate FastAPI service.
+  blueprints on the layer server app (couples us to its internals), or a separate FastAPI service.
   The latter was rejected for now to keep one process and one port in the demo; revisit if async
   fan-out to remote servers becomes a bottleneck.
 - **Separate SQLite catalog via SQLAlchemy** (already a Terracotta dependency). Keeps Terracotta's
   schema and migrations untouched. Postgres works through the same URL setting.
 - **OWSLib for capabilities parsing.** Mature, handles WMS 1.1.1/1.3.0 and WMTS quirks. Writing a
   parser ourselves is not worth it.
-- **Seed file as YAML** in `backend/studio/seeds/sources.yaml`, idempotent by source URL + layer name.
+- **Seed file as YAML** in `backend/layer_server/seeds/sources.yaml`, idempotent by source URL + layer name.
 - **Layer ids** are `<source-slug>:<layer-name>` for remote layers and `tc:<key1>/<key2>/...` for
   Terracotta datasets, so they are readable in URLs and expressions.
 

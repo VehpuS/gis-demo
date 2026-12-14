@@ -11,7 +11,7 @@ remote layers need an equivalent path. See proposal.md for motivation.
 - Remote layers behave like local rasters at tile level (RGBA, and values when decodable).
 
 **Non-Goals:**
-- Serving the studio itself as a WMS/WMTS server (possible later).
+- Serving the layer server itself as a WMS/WMTS server (possible later).
 - Decoding arbitrary styled maps without a declared legend.
 
 ## Decisions

@@ -13,15 +13,15 @@ Status: planning. The scaffold is in place and the features are specified as
 
 | Path | What lives there |
 |---|---|
-| `backend/` | Python package `studio`: catalog, OGC bridge, compute, vector and LiDAR APIs |
-| `frontend/` | React + TypeScript + Vite + deck.gl 9 app |
+| `backend/` | **Layer server**, Python package `layer_server`: the layer catalog plus XYZ tile, compute, vector and LiDAR APIs over Terracotta and remote sources |
+| `frontend/` | **Map workbench**: the React + TypeScript + Vite + deck.gl 9 app for browsing, stacking, styling and computing on layers |
 | `openspec/` | Specs and change proposals; start with `openspec/ROADMAP.md` |
 | `docs/` | Architecture notes, including how the Terracotta fork is used |
 
 ## Architecture in one paragraph
 
 Terracotta is a dependency, not a fork we build inside. `backend/pyproject.toml` installs it from
-[VehpuS/terracotta](https://github.com/VehpuS/terracotta), pinned to a commit. The studio Flask app
+[VehpuS/terracotta](https://github.com/VehpuS/terracotta), pinned to a commit. The layer server Flask app
 serves its own API under `/api` and mounts Terracotta's unmodified app under `/tc`. Anything that
 needs a Terracotta core change is made on a fork branch and offered upstream to DHI/terracotta.
 See [docs/terracotta-fork.md](docs/terracotta-fork.md).
@@ -30,7 +30,7 @@ See [docs/terracotta-fork.md](docs/terracotta-fork.md).
 
 | Phase | Changes |
 |---|---|
-| 1 | Layer catalog, WMS/WMTS-on-XYZ bridge, deck.gl studio with basemap customization |
+| 1 | Layer catalog, WMS/WMTS-on-XYZ bridge, deck.gl map workbench with basemap customization |
 | 2 | Cross-source band math, vector sources |
 | 3 | Time series animation, annotations, export |
 | 4 | LiDAR (USGS 3DEP) correlated with rasters |

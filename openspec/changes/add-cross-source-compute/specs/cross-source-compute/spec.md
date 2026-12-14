@@ -8,7 +8,7 @@ local or remote, and see the result as a styled map layer, save it, and query it
 ## ADDED Requirements
 
 ### Requirement: Expressions over any catalog layer
-The studio SHALL evaluate an expression for an XYZ tile where each variable is bound to a catalog
+The layer server SHALL evaluate an expression for an XYZ tile where each variable is bound to a catalog
 layer id, with an optional band index and time, and SHALL return a styled 256x256 PNG.
 
 #### Scenario: COG combined with a remote layer
@@ -48,7 +48,7 @@ its own id, usable in the tile endpoint and as a variable in other expressions, 
 - **THEN** saving fails with an error naming the cycle
 
 ### Requirement: Value queries
-The studio SHALL return the expression value and each input's value at a lon/lat, and summary
+The layer server SHALL return the expression value and each input's value at a lon/lat, and summary
 statistics (count, min, max, mean, std, histogram) over a GeoJSON polygon at a caller-chosen zoom.
 
 #### Scenario: Point query

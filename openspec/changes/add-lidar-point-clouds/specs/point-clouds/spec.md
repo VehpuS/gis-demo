@@ -41,7 +41,7 @@ with the values of selected raster layers along the same line.
 - **THEN** the profile shows LiDAR ground points and the DEM line on the same distance axis
 
 ### Requirement: LiDAR versus DEM comparison
-The studio SHALL compute, for an area, the difference between LiDAR ground-classified points and a
+The layer server SHALL compute, for an area, the difference between LiDAR ground-classified points and a
 chosen DEM, returning summary statistics and a difference raster for display.
 
 #### Scenario: Validate a global DEM
