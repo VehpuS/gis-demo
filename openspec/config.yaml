@@ -1,0 +1,51 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Product: "Federated Layer Studio", an OSS GIS technical demo. This repo (VehpuS/gis-demo) is the
+  application; Terracotta is a dependency, not the codebase.
+  It mixes Terracotta-served Cloud Optimized GeoTIFFs with free remote WMS/WMTS layers in one
+  catalog, lets users style them and run band-math expressions across sources, and renders
+  everything in a Deck.gl frontend.
+  Constraints:
+  - Terracotta is installed from the VehpuS/terracotta fork, pinned to a commit in
+    backend/pyproject.toml. The fork stays close to DHI/terracotta. A change that needs Terracotta
+    core goes on a fork branch, the demo pins that commit, and the branch is offered upstream as
+    a PR. Never vendor or copy Terracotta code into this repo. See docs/terracotta-fork.md.
+  - The studio app mounts Terracotta's unmodified Flask app at /tc; studio endpoints live at /api.
+  - Only free, openly licensed data sources with no API key requirement for the default demo.
+    Every remote source records its licence and attribution, shown in the UI.
+  - Backend: Python 3.10+ in backend/ (package `studio`). Frontend: React + TypeScript + Vite +
+    deck.gl 9.x with a MapLibre basemap in frontend/.
+  - Runs locally with one `docker compose up`; a public hosted deployment is a later concern.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

@@ -1,0 +1,43 @@
+# Federated Layer Studio
+
+An open source GIS technical demo. It puts Cloud Optimized GeoTIFFs served by
+[Terracotta](https://github.com/DHI/terracotta) next to free remote WMS/WMTS, vector and LiDAR
+sources in one catalog, lets you style and combine them with band-math expressions across sources,
+and renders everything on a deck.gl map with a customizable MapLibre basemap. Time series
+animation, map annotations and export (PNG, GIF/MP4, GeoJSON, COG) round it out.
+
+Status: planning. The scaffold is in place and the features are specified as
+[OpenSpec](https://github.com/Fission-AI/OpenSpec) changes; nothing is implemented yet.
+
+## Layout
+
+| Path | What lives there |
+|---|---|
+| `backend/` | Python package `studio`: catalog, OGC bridge, compute, vector and LiDAR APIs |
+| `frontend/` | React + TypeScript + Vite + deck.gl 9 app |
+| `openspec/` | Specs and change proposals; start with `openspec/ROADMAP.md` |
+| `docs/` | Architecture notes, including how the Terracotta fork is used |
+
+## Architecture in one paragraph
+
+Terracotta is a dependency, not a fork we build inside. `backend/pyproject.toml` installs it from
+[VehpuS/terracotta](https://github.com/VehpuS/terracotta), pinned to a commit. The studio Flask app
+serves its own API under `/api` and mounts Terracotta's unmodified app under `/tc`. Anything that
+needs a Terracotta core change is made on a fork branch and offered upstream to DHI/terracotta.
+See [docs/terracotta-fork.md](docs/terracotta-fork.md).
+
+## Roadmap
+
+| Phase | Changes |
+|---|---|
+| 1 | Layer catalog, WMS/WMTS-on-XYZ bridge, deck.gl studio with basemap customization |
+| 2 | Cross-source band math, vector sources |
+| 3 | Time series animation, annotations, export |
+| 4 | LiDAR (USGS 3DEP) correlated with rasters |
+
+Details and dependencies are in [openspec/ROADMAP.md](openspec/ROADMAP.md).
+
+## Data sources
+
+The default demo only uses free, openly licensed sources that need no API key. Each source records
+its licence and attribution, and the UI shows them.
