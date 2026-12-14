@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "layer-server"
+version = "0.0.1"
+description = "Layer server for the GIS demo: catalog, OGC bridge and compute over Terracotta and remote sources"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # Pinned to a commit on the VehpuS/terracotta fork. See docs/terracotta-fork.md.
+    "terracotta @ git+https://github.com/VehpuS/terracotta.git@6db38d5873cde5ebabe47338a1f61ddc788eada6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+include = ["layer_server*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
