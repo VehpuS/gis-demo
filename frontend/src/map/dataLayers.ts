@@ -6,6 +6,14 @@ import { BitmapLayer } from "@deck.gl/layers";
 import { tileUrlTemplate, type CatalogLayer } from "../api/layerServer";
 import type { StackItem, SwipeState } from "../state/store";
 
+/** Load a PNG tile as an ImageBitmap. Errors (502 etc.) leave the tile empty. */
+async function fetchTileImage({ url, signal }: { url?: string | null; signal?: AbortSignal }) {
+  if (!url) return null;
+  const response = await fetch(url, { signal });
+  if (!response.ok) return null;
+  return createImageBitmap(await response.blob());
+}
+
 export function tileUrlFor(item: StackItem, info: CatalogLayer | undefined): string {
   const isTerracotta = info?.source_kind === "terracotta";
   return tileUrlTemplate(item.id, {
@@ -49,8 +57,10 @@ export function buildDataLayers(
         maxRequests: 8,
         extensions: clipBounds ? [clip] : [],
         clipBounds,
+        getTileData: fetchTileImage,
         renderSubLayers: (props) => {
           const { boundingBox } = props.tile;
+          if (!props.data) return null;
           return new BitmapLayer(props, {
             data: undefined,
             image: props.data,

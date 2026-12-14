@@ -21,7 +21,7 @@ Backend APIs come from the three preceding changes. Terracotta's legacy preview 
   raster basemap; rejected because vector labels look much better in a demo.
 - **TileLayer + BitmapLayer** for every layer server tile URL, since the backend unifies all sources to XYZ.
 - **State in one store (Zustand)** serialised to the URL hash (compressed JSON) for sharing.
-- **Swipe** via two Deck.gl views sharing a view state with a draggable clip boundary.
+- **Swipe** clips the left and right layers with deck.gl's `ClipExtension` at a draggable screen boundary, in the one interleaved view, so both sides always share the camera. (Two separate views were the first idea; one view with clipping keeps MapLibre interleaving and needs no view syncing.)
 - **Basemap groups via MapLibre style layer metadata.** Feature groups map to style layer id
   patterns per provider; colour themes adjust paint properties at runtime.
 - **Reverse proxy in front of all services.** Compose runs Caddy, which serves the built `dist/`

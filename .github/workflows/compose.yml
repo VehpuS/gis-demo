@@ -1,0 +1,21 @@
+name: compose
+
+on:
+  pull_request:
+    paths: ["docker-compose.yml", "deploy/**", "backend/**", "frontend/**", ".github/workflows/compose.yml"]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build
+      - run: LAYER_SERVER_LOAD_SEEDS=false docker compose up -d
+      - name: UI, /api and /tc answer on one port
+        run: |
+          for i in $(seq 30); do curl -fs localhost:8080/api/layers?limit=1 && break; sleep 2; done
+          curl -fs localhost:8080/ | grep -q '<div id="root">'
+          curl -fs localhost:8080/api/layers?limit=1
+          curl -fs localhost:8080/tc/keys
+      - if: always()
+        run: docker compose logs

@@ -31,7 +31,9 @@ export function DemoTour() {
     const stack: StackItem[] = TOUR.layers
       .filter((l) => layers.some((x) => x.id === l.id))
       .map((l) => ({ id: l.id, visible: true, opacity: 1, ...l.item }));
-    const comparable = stack.filter((s) => s.visible).slice(0, 2);
+    // Compare the first two tour layers that are in this catalog, side by side.
+    const comparable = stack.slice(0, 2);
+    comparable.forEach((item) => (item.visible = true));
     replaceShared({
       ...initialShared,
       basemap,

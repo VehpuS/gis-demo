@@ -1,0 +1,22 @@
+# One origin for everything: the frontend reaches each backend by path only.
+# Add another backend (for example a Node service) with another handle block.
+{
+	admin off
+}
+
+:{$PORT:8080} {
+	encode zstd gzip
+
+	handle /api/* {
+		reverse_proxy {$LAYER_SERVER:layer-server:8000}
+	}
+	handle /tc/* {
+		reverse_proxy {$LAYER_SERVER:layer-server:8000}
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

@@ -6,8 +6,19 @@ sources in one catalog, lets you style and combine them with band-math expressio
 and renders everything on a deck.gl map with a customizable MapLibre basemap. Time series
 animation, map annotations and export (PNG, GIF/MP4, GeoJSON, COG) round it out.
 
-Status: planning. The scaffold is in place and the features are specified as
-[OpenSpec](https://github.com/Fission-AI/OpenSpec) changes; nothing is implemented yet.
+Status: phase 1. The layer catalog, the WMS/WMTS-to-XYZ bridge and the map workbench are built;
+later features are specified as [OpenSpec](https://github.com/Fission-AI/OpenSpec) changes.
+
+## Run it
+
+```sh
+docker compose up --build        # http://localhost:8080
+```
+
+Caddy (`deploy/Caddyfile`) serves the map workbench and routes `/api` and `/tc` to the layer
+server, so everything is on one origin. Set `LAYER_SERVER_LOAD_SEEDS=false` to start offline, and
+`LAYER_STUDIO_PORT` to use another port. For development, run the backend and frontend directly as
+described in `backend/README.md` and `frontend/README.md`.
 
 ## Layout
 
@@ -16,6 +27,7 @@ Status: planning. The scaffold is in place and the features are specified as
 | `backend/` | **Layer server**, Python package `layer_server`: the layer catalog plus XYZ tile, compute, vector and LiDAR APIs over Terracotta and remote sources |
 | `frontend/` | **Map workbench**: the React + TypeScript + Vite + deck.gl 9 app for browsing, stacking, styling and computing on layers |
 | `openspec/` | Specs and change proposals; start with `openspec/ROADMAP.md` |
+| `deploy/` | Reverse proxy (Caddy) image and config used by `docker-compose.yml` |
 | `docs/` | Architecture notes, including how the Terracotta fork is used |
 
 ## Architecture in one paragraph

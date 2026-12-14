@@ -9,7 +9,6 @@ export default defineConfig({
   plugins: [react()],
   // MapLibre loads its worker relative to its own module (import.meta.url); pre-bundling would
   // move the module away from the worker file.
-  optimizeDeps: { exclude: ["maplibre-gl"] },
   server: {
     proxy: {
       "/api": layerServer,

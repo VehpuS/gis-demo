@@ -10,7 +10,7 @@ export function AttributionFooter() {
     basemap.provider === "custom" ? `Basemap: ${basemap.customUrl}` : providerById(basemap.provider)?.attribution;
   const seen = new Set<string>();
   return (
-    <footer className="attribution" aria-label="Attribution">
+    <footer className="attribution" role="contentinfo" aria-label="Attribution">
       {visible.map((layer) => {
         const text = layer.attribution ?? layer.title;
         if (seen.has(text)) return null;
