@@ -59,6 +59,13 @@ async def load_ogc_seeds(
                 ogc.parse_capabilities, xml, seed.get("kind"), seed["url"]
             )
 
+            missing = [name for name in wanted if name not in parsed.layers]
+            if missing:
+                # Services rename layers over time; import what is still offered.
+                log.warning("Seed source %s no longer offers %s", slug, ", ".join(missing))
+                report.failed[f"{slug}:" + ",".join(missing)] = "layer not offered"
+            wanted = [name for name in wanted if name in parsed.layers]
+
             def _store(xml=xml, parsed=parsed, seed=seed, wanted=wanted) -> None:
                 with sessions.begin() as session:
                     source = catalog.save_source(
