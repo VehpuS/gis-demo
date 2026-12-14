@@ -27,6 +27,56 @@ ogc_sources:
       - emodnet:mean_atlas_land
       - emodnet:mean_multicolour
 
+  # Added from Moshe's source list (2026-12-14). Layer names follow each service's published
+  # capabilities; the server logs and skips any that a service no longer offers.
+  - slug: terrestris-osm
+    kind: wms
+    url: https://ows.terrestris.de/osm/service
+    title: terrestris OpenStreetMap WMS
+    licence: OpenStreetMap data ODbL; free WMS by terrestris (fair use)
+    attribution: © terrestris GmbH & Co. KG, data © OpenStreetMap contributors
+    attribution_url: https://www.terrestris.de/en/products/free-osm-wms/
+    max_rps: 4
+    max_concurrency: 2
+    layers:
+      - OSM-WMS
+      - TOPO-WMS
+      - SRTM30-Colored-Hillshade
+
+  - slug: gebco
+    kind: wms
+    url: https://wms.gebco.net/mapserv
+    title: GEBCO global bathymetry and elevation
+    licence: GEBCO Grid terms of use (public domain, attribution requested)
+    attribution: GEBCO Compilation Group, GEBCO Grid
+    attribution_url: https://www.gebco.net/data-products/gebco-web-services/web-map-service
+    max_rps: 4
+    max_concurrency: 2
+    layers:
+      - GEBCO_LATEST
+      - GEBCO_LATEST_2
+
+  - slug: usgs-topo
+    kind: wmts
+    url: https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/WMTS/1.0.0/WMTSCapabilities.xml
+    title: USGS The National Map, US Topo
+    licence: Public domain (USGS)
+    attribution: USGS The National Map
+    attribution_url: https://www.usgs.gov/programs/national-geospatial-program/national-map
+    layers:
+      - USGSTopo
+
+  - slug: usgs-3dep
+    kind: wms
+    url: https://elevation.nationalmap.gov/arcgis/services/3DEPElevation/ImageServer/WMSServer
+    title: USGS 3DEP elevation (WMS renderings)
+    licence: Public domain (USGS)
+    attribution: USGS 3D Elevation Program
+    attribution_url: https://www.usgs.gov/3d-elevation-program
+    layers:
+      - 3DEPElevation:Hillshade Gray
+      - 3DEPElevation:Hillshade Multidirectional
+
 terracotta_datasets:
   # Cloud Optimized GeoTIFFs read in place from public buckets; Terracotta stores only metadata.
   - keys: {group: dem, name: copernicus-glo30-n52-e004}

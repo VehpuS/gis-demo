@@ -64,6 +64,32 @@ def test_seeds_load_once(settings, seed_file):
         assert caps.call_count == 1
 
 
+def test_seed_layer_renamed_upstream_imports_the_rest(settings, tmp_path):
+    path = tmp_path / "seeds.yaml"
+    path.write_text(
+        yaml.safe_dump(
+            {
+                "ogc_sources": [
+                    {
+                        "slug": "gibs",
+                        "kind": "wmts",
+                        "url": WMTS_URL,
+                        "licence": "open",
+                        "attribution": "NASA",
+                        "layers": ["Coastlines_15m", "Renamed_Layer"],
+                    }
+                ]
+            }
+        )
+    )
+    settings = settings.model_copy(update={"load_seeds": True, "seeds_file": path})
+    with respx.mock:
+        respx.get(WMTS_URL).respond(200, text=fixture_text("wmts_gibs_like.xml"))
+        with TestClient(create_app(settings)) as client:
+            ids = [x["id"] for x in client.get("/api/layers").json()["layers"]]
+    assert ids == ["gibs:Coastlines_15m"]
+
+
 def test_unreachable_seed_does_not_block_startup(settings, seed_file):
     settings = settings.model_copy(update={"load_seeds": True, "seeds_file": seed_file})
     with respx.mock:
@@ -77,7 +103,8 @@ def test_shipped_seed_file_is_valid():
     from layer_server.seeding import read_seed_file
 
     data = read_seed_file(None)
-    assert {s["slug"] for s in data["ogc_sources"]} == {"nasa-gibs", "emodnet-bathymetry"}
+    assert {"nasa-gibs", "emodnet-bathymetry"} <= {s["slug"] for s in data["ogc_sources"]}
+    assert len({s["url"] for s in data["ogc_sources"]}) == len(data["ogc_sources"])
     for entry in data["ogc_sources"] + data["terracotta_datasets"]:
         assert entry["licence"] and entry["attribution"], entry
     assert all(set(d["keys"]) == {"group", "name"} for d in data["terracotta_datasets"])

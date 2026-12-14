@@ -13,6 +13,7 @@ Suggested order for applying the OpenSpec changes. Each phase is usable on its o
 | 3 | `add-map-annotations` | vector sources, frontend |
 | 3 | `add-map-export` | frontend, compute, vector sources, timeseries (for animations) |
 | 4 | `add-lidar-point-clouds` | catalog, compute, frontend |
+| any | `add-more-catalog-sources` (more seeds, verification, keyed-source investigations) | catalog, bridge |
 
 Phase 1 is the first demoable milestone: browse free WMS/WMTS and COG layers and stack them on a
 Deck.gl map with a custom basemap.
