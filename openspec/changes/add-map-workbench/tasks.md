@@ -28,4 +28,4 @@
 
 - [x] 6.1 URL state encoding and restore; verify round-trip in a Playwright test
 - [x] 6.2 Attribution footer for visible sources and a guided "demo tour" preset; verify every visible layer's attribution is listed
-- [ ] 6.3 Add frontend lint, type check and build to CI; verify the workflow passes on the PR
+- [x] 6.3 Add frontend lint, type check and build to CI; verify the workflow passes on the PR
