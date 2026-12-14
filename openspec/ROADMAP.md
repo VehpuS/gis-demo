@@ -1,4 +1,4 @@
-# Federated Layer Studio roadmap
+# Layer Studio roadmap
 
 Suggested order for applying the OpenSpec changes. Each phase is usable on its own.
 

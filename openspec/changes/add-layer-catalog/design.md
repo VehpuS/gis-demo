@@ -17,13 +17,20 @@ notion of remote layers. See proposal.md for motivation.
 
 ## Decisions
 
-- **Compose Terracotta as a dependency.** `layer_server.app.create_app()` builds its own Flask app
-  with a `layer_server` blueprint under `/api`, and mounts Terracotta's unmodified `create_app()` at
-  `/tc` with Werkzeug `DispatcherMiddleware`. Terracotta keeps its own config, error handlers and
-  OpenAPI spec, and the two apps never share Flask globals. Alternatives: registering Terracotta's
-  blueprints on the layer server app (couples us to its internals), or a separate FastAPI service.
-  The latter was rejected for now to keep one process and one port in the demo; revisit if async
-  fan-out to remote servers becomes a bottleneck.
+- **FastAPI for the layer server.** Async handlers suit the main workload (fanning out to remote
+  WMS/WMTS servers with httpx), and Pydantic models give typed request/response schemas and a
+  generated OpenAPI document for free. Alternative: Flask to match Terracotta; rejected because its
+  sync model makes concurrent remote fetches awkward.
+- **Mount Terracotta unmodified at `/tc`.** `layer_server.app.create_app()` mounts Terracotta's
+  Flask `create_app()` with `a2wsgi.WSGIMiddleware` (Starlette's own WSGI adapter is deprecated in
+  its favour). Terracotta keeps its config, error handlers and OpenAPI spec. Raster reads that the
+  layer server needs itself (compute, bridge) call Terracotta's Python API in a thread pool, not
+  over HTTP. Alternatives: run Terracotta as a separate container (cleaner isolation, one more
+  service to run), or re-implement its routes in FastAPI (duplicates upstream code). Mounting keeps
+  one process for the demo and can be split out later without changing URLs, since the reverse
+  proxy routes by path.
+- **One backend among possibly several.** Nothing in the frontend assumes the layer server is the
+  only backend; see the reverse proxy decision in `add-map-workbench`.
 - **Separate SQLite catalog via SQLAlchemy** (already a Terracotta dependency). Keeps Terracotta's
   schema and migrations untouched. Postgres works through the same URL setting.
 - **OWSLib for capabilities parsing.** Mature, handles WMS 1.1.1/1.3.0 and WMTS quirks. Writing a

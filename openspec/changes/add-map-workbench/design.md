@@ -25,7 +25,11 @@ Backend APIs come from the three preceding changes. Terracotta's legacy preview 
 - **Swipe** via two Deck.gl views sharing a view state with a draggable clip boundary.
 - **Basemap groups via MapLibre style layer metadata.** Feature groups map to style layer id
   patterns per provider; colour themes adjust paint properties at runtime.
-- **Served by Flask in production** from the built `dist/`, so compose has one backend container.
+- **Reverse proxy in front of all services.** Compose runs Caddy, which serves the built `dist/`
+  and routes `/api` and `/tc` to the layer server. The frontend reads backend base URLs from one
+  config module, so adding another service (for example a Node backend) is a new proxy route and
+  config entry, not a change to the layer server. Alternative: serve `dist/` from the layer
+  server; rejected because it ties the UI to one backend.
 
 ## Risks / Trade-offs
 

@@ -1,4 +1,4 @@
-# Federated Layer Studio
+# Layer Studio
 
 An open source GIS technical demo. It puts Cloud Optimized GeoTIFFs served by
 [Terracotta](https://github.com/DHI/terracotta) next to free remote WMS/WMTS, vector and LiDAR
@@ -21,8 +21,11 @@ Status: planning. The scaffold is in place and the features are specified as
 ## Architecture in one paragraph
 
 Terracotta is a dependency, not a fork we build inside. `backend/pyproject.toml` installs it from
-[VehpuS/terracotta](https://github.com/VehpuS/terracotta), pinned to a commit. The layer server Flask app
-serves its own API under `/api` and mounts Terracotta's unmodified app under `/tc`. Anything that
+[VehpuS/terracotta](https://github.com/VehpuS/terracotta), pinned to a commit. The layer server, a FastAPI app,
+serves its own API under `/api` and mounts Terracotta's unmodified Flask app under `/tc` through a
+WSGI adapter. The layer server is one backend among possibly several: the frontend reaches backends
+through a reverse proxy by path, so a later service (Python, Node or other) can be added beside it
+rather than growing this one. Anything that
 needs a Terracotta core change is made on a fork branch and offered upstream to DHI/terracotta.
 See [docs/terracotta-fork.md](docs/terracotta-fork.md).
 

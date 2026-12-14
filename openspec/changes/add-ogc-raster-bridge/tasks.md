@@ -8,7 +8,7 @@
 
 ## 2. Unified tile endpoint
 
-- [ ] 2.1 Add `/api/tiles/{layer_id}/{z}/{x}/{y}.png` dispatching to Terracotta or the remote fetchers; verify both kinds return PNGs via the Flask test client
+- [ ] 2.1 Add `/api/tiles/{layer_id}/{z}/{x}/{y}.png` dispatching to Terracotta or the remote fetchers; verify both kinds return PNGs via FastAPI's `TestClient`
 - [ ] 2.2 Return transparent tiles outside layer bounds without upstream calls; verify with a request counter on the mock
 
 ## 3. Cache and limits

@@ -28,5 +28,5 @@ None. Depends on `layer-catalog` (add-layer-catalog).
 
 ## Impact
 
-- New module in `backend/layer_server/`; uses rasterio/numpy already present plus `requests` and `diskcache`.
+- New module in `backend/layer_server/`; uses rasterio/numpy already present plus `httpx` (async) and `diskcache`.
 - Outbound traffic to remote OGC servers; needs rate limiting to be a good citizen.

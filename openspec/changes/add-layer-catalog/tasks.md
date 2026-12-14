@@ -2,8 +2,8 @@
 
 ## 1. Layer server package skeleton
 
-- [ ] 1.1 Create `backend/layer_server/app.py` with `create_app()` that builds the layer server Flask app (blueprint under `/api`, `/api/health` route) and mounts Terracotta's own `create_app()` at `/tc` via Werkzeug `DispatcherMiddleware`; verify with a pytest using Flask's test client
-- [ ] 1.2 Add OWSLib and PyYAML to `backend/pyproject.toml` and a `layer-server serve` CLI entry; verify `layer-server serve` starts and serves both `/tc/datasets` and `/api/health`
+- [ ] 1.1 Create `backend/layer_server/app.py` with `create_app()` that builds the FastAPI app (router under `/api`, `/api/health` route) and mounts Terracotta's own Flask `create_app()` at `/tc` via `a2wsgi.WSGIMiddleware`; verify with pytest and FastAPI's `TestClient` that both `/api/health` and `/tc/datasets` respond
+- [ ] 1.2 Add FastAPI, uvicorn, a2wsgi, httpx, OWSLib and PyYAML to `backend/pyproject.toml` and a `layer-server serve` CLI entry; verify `layer-server serve` starts and serves both `/tc/datasets` and `/api/health`
 
 ## 2. Catalog model and store
 

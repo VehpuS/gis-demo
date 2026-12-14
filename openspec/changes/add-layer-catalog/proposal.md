@@ -9,7 +9,7 @@ the same way, so every later feature (rendering, styling, cross-source compute) 
 
 ## What Changes
 
-- New `layer_server` Python package in `backend/` that composes the Terracotta Flask app (installed from
+- New `layer_server` Python package in `backend/`: a FastAPI app that mounts the Terracotta Flask app (installed from
   the VehpuS/terracotta fork as a pinned dependency) with the layer server API.
 - Catalog store for layer records: id, title, source kind (`terracotta`, `wms`, `wmts`),
   connection details, bounds, CRS support, time dimension, value range, licence and attribution.
@@ -31,6 +31,6 @@ None.
 
 ## Impact
 
-- New package `backend/layer_server/` and its tests; new dependency `OWSLib` for capabilities parsing.
+- New package `backend/layer_server/` and its tests; new dependencies FastAPI, uvicorn, a2wsgi, httpx and `OWSLib` (capabilities parsing).
 - New catalog tables in the layer server database (separate from Terracotta's metadata store).
 - No changes to Terracotta; its endpoints are served unchanged under `/tc`.

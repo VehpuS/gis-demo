@@ -8,7 +8,7 @@ from many servers, stack and style them, write an expression, and watch the map 
 
 ## What Changes
 
-- New `frontend/` app (React + TypeScript + Vite + deck.gl 9) served by the layer server
+- New `frontend/` app (React + TypeScript + Vite + deck.gl 9) behind a reverse proxy that also routes to the layer server
   in production and by Vite in development.
 - Catalog browser: search, filter by kind/area/time, layer details with licence and attribution,
   and "add a source" from a capabilities URL.
@@ -36,4 +36,4 @@ None. Depends on `layer-catalog`, `ogc-raster-bridge` and `cross-source-compute`
 ## Impact
 
 - New Node toolchain under `frontend/`; CI job for lint, type check and build.
-- A root `docker-compose.yml` runs the demo (backend serving the built frontend) on one port.
+- A root `docker-compose.yml` runs the demo (Caddy serving the built frontend and routing to the layer server) on one port.
