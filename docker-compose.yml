@@ -1,0 +1,23 @@
+# Layer Studio: `docker compose up --build`, then open http://localhost:8080
+services:
+  layer-server:
+    build: ./backend
+    environment:
+      # Set to false to start without fetching the remote seed sources.
+      LAYER_SERVER_LOAD_SEEDS: ${LAYER_SERVER_LOAD_SEEDS:-true}
+    volumes:
+      - layer-data:/data
+    restart: unless-stopped
+
+  proxy:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.proxy
+    ports:
+      - "${LAYER_STUDIO_PORT:-8080}:8080"
+    depends_on:
+      - layer-server
+    restart: unless-stopped
+
+volumes:
+  layer-data:
