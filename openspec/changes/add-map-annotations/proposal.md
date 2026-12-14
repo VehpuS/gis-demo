@@ -26,5 +26,6 @@ None.
 
 ## Impact
 
-- Frontend: deck.gl editable layers (nebula.gl successor in deck.gl-community) and a properties panel.
+- Frontend: `@deck.gl-community/editable-layers` (the nebula.gl successor) wrapped in our own
+  interaction modes, plus a properties panel.
 - Backend: annotation collection storage and endpoints.

@@ -16,7 +16,7 @@ Backend APIs come from the three preceding changes. Terracotta's legacy preview 
 
 ## Decisions
 
-- **deck.gl 9 with MapLibre basemap** (`@deck.gl/mapbox` interleaved mode) using a free basemap
+- **deck.gl 9 (pinned to one minor, 9.4 as of 2026-12) with MapLibre basemap** (`@deck.gl/mapbox` interleaved mode) using a free basemap
   style (OpenFreeMap or similar) so labels sit above data layers. Alternative: pure Deck.gl with a
   raster basemap; rejected because vector labels look much better in a demo.
 - **TileLayer + BitmapLayer** for every layer server tile URL, since the backend unifies all sources to XYZ.
