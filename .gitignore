@@ -19,3 +19,6 @@ data/
 *.sqlite3
 .cache/
 .env
+frontend/test-results/
+frontend/playwright-report/
+frontend/node_modules/.tmp/
