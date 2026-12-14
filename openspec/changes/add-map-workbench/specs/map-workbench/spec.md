@@ -3,7 +3,7 @@
 ## Purpose
 
 The map workbench is the browser application where users discover layers from all catalog sources,
-compose and style them on a map, compute derived layers, inspect values and share what they built.
+compose and style them on a map, compare them over time and side by side, and share what they built.
 
 ## ADDED Requirements
 
@@ -31,14 +31,6 @@ layers choose colormap and stretch with a visible legend.
 - **WHEN** the user changes a DEM layer's colormap and stretch
 - **THEN** the map and legend update without reloading the page
 
-### Requirement: Expression editing
-The UI SHALL provide an expression editor with variables bound to catalog layers, inline validation
-errors from the backend, a live result layer, and saving as a derived layer.
-
-#### Scenario: Invalid expression
-- **WHEN** the user types an expression with an unknown function
-- **THEN** the editor shows the backend's error and the previous result stays on the map
-
 ### Requirement: Time and comparison
 The UI SHALL show a time slider for time-enabled layers and a swipe control to compare any two
 layers side by side.
@@ -47,21 +39,13 @@ layers side by side.
 - **WHEN** the user moves the time slider on a daily layer
 - **THEN** the layer shows imagery for the selected day
 
-### Requirement: Inspection
-The UI SHALL show input and result values when the user clicks the map, and summary statistics
-with a histogram for a polygon the user draws.
-
-#### Scenario: Click to inspect
-- **WHEN** the user clicks a point with an expression layer visible
-- **THEN** a popup lists each variable's value and the result
-
 ### Requirement: Shareable state and attribution
-The UI SHALL encode view, layer stack, styles and expressions in the URL so that opening the URL
+The UI SHALL encode view, layer stack and styles in the URL so that opening the URL
 restores the same map, and SHALL always show attribution for every visible source.
 
 #### Scenario: Open a shared link
 - **WHEN** another person opens a copied workbench URL
-- **THEN** they see the same view, layers, styles and expression results, with attributions shown
+- **THEN** they see the same view, layers and styles, with attributions shown
 
 ### Requirement: Basemap customization
 Users SHALL choose a basemap from a list of key-less providers (including light, dark and satellite),

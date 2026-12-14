@@ -25,6 +25,8 @@ masks. The raster bridge (add-ogc-raster-bridge) supplies remote tiles and decod
   self-describing and cacheable; derived layers give short URLs.
 - **Area stats by tiles at a chosen zoom** rather than a full-resolution read, so remote and local
   inputs follow one path; zoom caps the work.
+- **Expression editor with CodeMirror 6** in the workbench, with a small language mode for the
+  allowed functions.
 - **Cycle detection** via DFS over derived-layer references at save time.
 
 ## Risks / Trade-offs

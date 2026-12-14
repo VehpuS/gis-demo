@@ -21,7 +21,6 @@ Backend APIs come from the three preceding changes. Terracotta's legacy preview 
   raster basemap; rejected because vector labels look much better in a demo.
 - **TileLayer + BitmapLayer** for every layer server tile URL, since the backend unifies all sources to XYZ.
 - **State in one store (Zustand)** serialised to the URL hash (compressed JSON) for sharing.
-- **Expression editor with CodeMirror 6** and a small language mode for the allowed functions.
 - **Swipe** via two Deck.gl views sharing a view state with a draggable clip boundary.
 - **Basemap groups via MapLibre style layer metadata.** Feature groups map to style layer id
   patterns per provider; colour themes adjust paint properties at runtime.

@@ -9,7 +9,8 @@ standard Web Mercator XYZ grid, so it can be rendered, cached and computed on li
 
 ### Requirement: Unified XYZ tile endpoint
 The layer server SHALL serve 256x256 PNG tiles in Web Mercator for any catalog layer at
-`/api/tiles/{layer_id}/{z}/{x}/{y}.png`, regardless of source kind.
+`/api/tiles/{layer_id}/{z}/{x}/{y}.png`, regardless of source kind. Layer ids may contain `/` and
+`:` and SHALL be accepted unencoded in that position.
 
 #### Scenario: WMS layer as XYZ tile
 - **WHEN** a client requests a tile for a WMS layer
@@ -18,6 +19,10 @@ The layer server SHALL serve 256x256 PNG tiles in Web Mercator for any catalog l
 #### Scenario: WMTS layer with a non-Mercator tile matrix
 - **WHEN** a client requests a tile for a WMTS layer whose only tile matrix set is EPSG:4326
 - **THEN** the layer server fetches the covering source tiles, reprojects them, and returns the aligned Mercator tile
+
+#### Scenario: Terracotta layer id with slashes
+- **WHEN** a client requests `/api/tiles/tc:dem/glo30/10/524/337.png`
+- **THEN** the layer server resolves layer `tc:dem/glo30` at z=10, x=524, y=337
 
 #### Scenario: Tile outside layer bounds
 - **WHEN** the requested tile does not intersect the layer bounds

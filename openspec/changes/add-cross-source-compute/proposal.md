@@ -17,6 +17,8 @@ product, a DEM threshold masked by a land cover WMS, evaluated live per tile.
   and used as inputs to further expressions.
 - Point and area queries: value of an expression at a lon/lat, and summary statistics over a
   drawn polygon at a chosen zoom.
+- Workbench UI for the above: expression editor, live result and derived layers, point inspector
+  and polygon stats panel, expressions in shared URLs.
 
 ## Capabilities
 
@@ -25,8 +27,9 @@ product, a DEM threshold masked by a land cover WMS, evaluated live per tile.
   tile grid, styling the result, saving it as a derived layer, and querying values.
 
 ### Modified Capabilities
+- `map-workbench`: adds expression editing, derived layers and value inspection (not yet archived).
 
-None. Depends on `layer-catalog` and `ogc-raster-bridge`.
+Depends on `layer-catalog`, `ogc-raster-bridge` and `add-map-workbench`.
 
 ## Impact
 

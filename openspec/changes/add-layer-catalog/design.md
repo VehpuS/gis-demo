@@ -37,7 +37,12 @@ notion of remote layers. See proposal.md for motivation.
   parser ourselves is not worth it.
 - **Seed file as YAML** in `backend/layer_server/seeds/sources.yaml`, idempotent by source URL + layer name.
 - **Layer ids** are `<source-slug>:<layer-name>` for remote layers and `tc:<key1>/<key2>/...` for
-  Terracotta datasets, so they are readable in URLs and expressions.
+  Terracotta datasets, so they are readable in URLs and expressions. Ids may contain `/` and `:`,
+  so every route that takes a layer id in the path uses Starlette's `path` converter, and routes
+  with segments after the id pin those to `int` converters (for example
+  `/api/tiles/{layer_id:path}/{z:int}/{x:int}/{y:int}.png`). Clients put ids in paths unencoded;
+  tests round-trip ids with `/` and `:` through every such route. Alternative: slash-free ids;
+  rejected because Terracotta key paths and some WMTS identifiers naturally contain separators.
 
 ## Risks / Trade-offs
 

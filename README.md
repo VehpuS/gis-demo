@@ -34,7 +34,7 @@ See [docs/terracotta-fork.md](docs/terracotta-fork.md).
 | Phase | Changes |
 |---|---|
 | 1 | Layer catalog, WMS/WMTS-on-XYZ bridge, deck.gl map workbench with basemap customization |
-| 2 | Cross-source band math, vector sources |
+| 2 | Cross-source band math (with its expression editor and inspector UI), vector sources |
 | 3 | Time series animation, annotations, export |
 | 4 | LiDAR (USGS 3DEP) correlated with rasters |
 
