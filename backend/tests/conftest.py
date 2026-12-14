@@ -46,6 +46,10 @@ def settings(tmp_path: Path) -> Settings:
         terracotta_db=tmp_path / "terracotta.sqlite",
         load_seeds=False,
         http_timeout=2.0,
+        tile_cache_dir=tmp_path / "tile-cache",
+        tile_timeout=2.0,
+        upstream_rps=1000,
+        upstream_concurrency=16,
     )
 
 

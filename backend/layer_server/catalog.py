@@ -95,6 +95,8 @@ def save_source(
     licence: str | None,
     attribution: str | None,
     attribution_url: str | None,
+    max_rps: float | None = None,
+    max_concurrency: int | None = None,
 ) -> Source:
     """Create or update a source after a successful capabilities fetch.
 
@@ -123,6 +125,10 @@ def save_source(
     source.attribution = attribution
     source.attribution_url = attribution_url or source.attribution_url
     source.capabilities_xml = xml
+    if max_rps is not None:
+        source.max_rps = max_rps
+    if max_concurrency is not None:
+        source.max_concurrency = max_concurrency
     return source
 
 

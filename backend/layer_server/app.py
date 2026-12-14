@@ -15,6 +15,7 @@ from . import __version__, catalog, seeding, terracotta_store
 from .api import router
 from .config import Settings, get_settings
 from .db import make_engine, make_sessionmaker
+from .tiles import TileService
 
 log = logging.getLogger(__name__)
 
@@ -29,6 +30,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI):
         async with httpx.AsyncClient(headers={"User-Agent": f"layer-server/{__version__}"}) as http:
             app.state.http = http
+            app.state.tiles = TileService(settings, http)
             if settings.load_seeds:
                 report = await seeding.load_seeds(
                     settings.seeds_file,
@@ -51,7 +53,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         catalog.sync_terracotta(session, driver)
 
                 await run_in_threadpool(_sync)
-            yield
+            try:
+                yield
+            finally:
+                app.state.tiles.close()
 
     app = FastAPI(
         title="Layer Studio layer server",

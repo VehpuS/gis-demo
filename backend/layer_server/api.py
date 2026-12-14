@@ -5,23 +5,25 @@ from __future__ import annotations
 from typing import Annotated
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from starlette.concurrency import run_in_threadpool
 
-from . import catalog, ogc
+from . import bridge, catalog, ogc
 from .db import Layer, Source
 from .schemas import (
     ImportLayersIn,
     LayerOut,
     LayerPage,
     LayerPreview,
+    LegendIn,
     RefreshOut,
     SourceIn,
     SourceKind,
     SourceOut,
 )
+from .tiles import TileOptions, TileRequestError, TileService
 
 router = APIRouter()
 
@@ -99,6 +101,69 @@ def list_layers(
     return LayerPage(total=total, layers=[LayerOut.model_validate(x) for x in layers])
 
 
+@router.put("/layers/{layer_id:path}/legend", response_model=LayerOut)
+def set_legend(layer_id: str, body: LegendIn, session: SessionDep) -> LayerOut:
+    """Declare how a remote layer's colours map back to values, so compute can use it."""
+    layer = session.get(Layer, layer_id)
+    if layer is None:
+        raise HTTPException(404, f"No layer '{layer_id}'")
+    if layer.source_kind == "terracotta":
+        raise HTTPException(409, "Terracotta layers carry values already")
+    if not body.entries and not (body.colormap and body.range):
+        raise HTTPException(422, "Give either 'entries' or both 'colormap' and 'range'")
+    if body.colormap:
+        from terracotta.cmaps import AVAILABLE_CMAPS
+
+        if body.colormap not in AVAILABLE_CMAPS:
+            raise HTTPException(422, f"Unknown colormap '{body.colormap}'")
+    layer.legend = body.model_dump(exclude_none=True)
+    if body.unit:
+        layer.unit = body.unit
+    session.commit()
+    return LayerOut.model_validate(layer)
+
+
+@router.get(
+    "/tiles/{layer_id:path}/{z:int}/{x:int}/{y:int}.png",
+    response_class=Response,
+    responses={200: {"content": {"image/png": {}}}},
+)
+async def tile(
+    layer_id: str,
+    z: int,
+    x: int,
+    y: int,
+    request: Request,
+    session: SessionDep,
+    time: str | None = Query(None, description="ISO 8601 time for time-enabled layers"),
+    style: str | None = Query(None, description="WMS/WMTS style; defaults to the first"),
+    colormap: str | None = Query(None, description="Terracotta layers: colormap name"),
+    stretch_range: str | None = Query(None, description="Terracotta layers: 'min,max'"),
+) -> Response:
+    """A 256x256 Web Mercator PNG for any catalog layer."""
+    layer = session.get(Layer, layer_id)
+    if layer is None:
+        raise HTTPException(404, f"No layer '{layer_id}'")
+    stretch = None
+    if stretch_range:
+        try:
+            lo, hi = (float(v) for v in stretch_range.split(","))
+        except ValueError as exc:
+            raise HTTPException(400, "stretch_range must be 'min,max'") from exc
+        stretch = (lo, hi)
+    options = TileOptions(time=time, style=style, colormap=colormap, stretch_range=stretch)
+    service: TileService = request.app.state.tiles
+    try:
+        data = await service.png(layer, z, x, y, options)
+    except TileRequestError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    except bridge.UpstreamError as exc:
+        raise HTTPException(502, str(exc)) from exc
+    except bridge.BridgeError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return Response(data, media_type="image/png", headers={"Cache-Control": "public, max-age=3600"})
+
+
 @router.get("/layers/{layer_id:path}", response_model=LayerOut)
 def get_layer(layer_id: str, session: SessionDep) -> LayerOut:
     layer = session.get(Layer, layer_id)
@@ -152,6 +217,8 @@ async def register_source(
             licence=body.licence,
             attribution=body.attribution,
             attribution_url=body.attribution_url,
+            max_rps=body.max_rps,
+            max_concurrency=body.max_concurrency,
         )
         session.commit()
     except (ogc.CapabilitiesError, catalog.CatalogError) as exc:
