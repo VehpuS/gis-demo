@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE WMT_MS_Capabilities SYSTEM "http://schemas.opengis.net/wms/1.1.1/WMS_MS_Capabilities.dtd">
+<WMT_MS_Capabilities version="1.1.1">
+  <Service>
+    <Name>OGC:WMS</Name>
+    <Title>Legacy WMS</Title>
+    <OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://legacy.example/wms"/>
+  </Service>
+  <Capability>
+    <Request>
+      <GetCapabilities><Format>application/vnd.ogc.wms_xml</Format>
+        <DCPType><HTTP><Get><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://legacy.example/wms?"/></Get></HTTP></DCPType>
+      </GetCapabilities>
+      <GetMap><Format>image/png</Format>
+        <DCPType><HTTP><Get><OnlineResource xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://legacy.example/wms?"/></Get></HTTP></DCPType>
+      </GetMap>
+    </Request>
+    <Exception><Format>application/vnd.ogc.se_xml</Format></Exception>
+    <Layer>
+      <Title>Root</Title>
+      <SRS>EPSG:4326</SRS>
+      <Layer>
+        <Name>relief</Name>
+        <Title>Shaded relief</Title>
+        <LatLonBoundingBox minx="4" miny="51" maxx="7" maxy="54"/>
+      </Layer>
+    </Layer>
+  </Capability>
+</WMT_MS_Capabilities>

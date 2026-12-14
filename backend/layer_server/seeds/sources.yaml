@@ -1,0 +1,47 @@
+# Curated default sources. Free, openly licensed, no API key.
+# Loaded on startup; idempotent by source URL + layer name (OGC) or dataset keys (Terracotta).
+
+ogc_sources:
+  - slug: nasa-gibs
+    kind: wmts
+    url: https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/1.0.0/WMTSCapabilities.xml
+    title: NASA GIBS (Web Mercator, best available)
+    licence: NASA Earth science data are open with no restrictions on use
+    attribution: >-
+      Imagery from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science
+      Data and Information System (ESDIS)
+    attribution_url: https://www.earthdata.nasa.gov/engage/open-data-services-software-policies
+    layers:
+      - MODIS_Terra_CorrectedReflectance_TrueColor
+      - VIIRS_SNPP_CorrectedReflectance_TrueColor
+      - MODIS_Terra_Land_Surface_Temp_Day
+
+  - slug: emodnet-bathymetry
+    kind: wms
+    url: https://ows.emodnet-bathymetry.eu/wms
+    title: EMODnet Bathymetry
+    licence: CC BY 4.0
+    attribution: EMODnet Bathymetry Consortium, EMODnet Digital Bathymetry (DTM)
+    attribution_url: https://emodnet.ec.europa.eu/en/bathymetry
+    layers:
+      - emodnet:mean_atlas_land
+      - emodnet:mean_multicolour
+
+terracotta_datasets:
+  # Cloud Optimized GeoTIFFs read in place from public buckets; Terracotta stores only metadata.
+  - keys: {group: dem, name: copernicus-glo30-n52-e004}
+    url: https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N52_00_E004_00_DEM/Copernicus_DSM_COG_10_N52_00_E004_00_DEM.tif
+    title: Copernicus DEM GLO-30, N52 E004 (Rotterdam, The Hague)
+    unit: m
+    licence: Copernicus DEM licence (free use with attribution)
+    attribution: >-
+      © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under
+      COPERNICUS by the European Union and ESA; all rights reserved
+    attribution_url: https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model
+
+  - keys: {group: landcover, name: esa-worldcover-2021-n51-e003}
+    url: https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N51E003_Map.tif
+    title: ESA WorldCover 2021, N51 E003 (Netherlands, Belgium)
+    licence: CC BY 4.0
+    attribution: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium
+    attribution_url: https://esa-worldcover.org
