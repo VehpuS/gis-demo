@@ -55,7 +55,10 @@ class TileService:
             self.settings.upstream_rps, self.settings.upstream_concurrency
         )
         self.settings.tile_cache_dir.mkdir(parents=True, exist_ok=True)
-        self.cache = diskcache.Cache(str(self.settings.tile_cache_dir))
+        self.cache = diskcache.Cache(
+            str(self.settings.tile_cache_dir),
+            size_limit=self.settings.tile_cache_size_mb * 1024 * 1024,
+        )
 
     def close(self) -> None:
         self.cache.close()

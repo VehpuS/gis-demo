@@ -29,6 +29,11 @@ Environment variables, all optional:
 | `LAYER_SERVER_LOAD_SEEDS` | `true` | Load the seed sources on startup |
 | `LAYER_SERVER_SEEDS_FILE` | packaged file | Alternative seed file |
 | `LAYER_SERVER_HTTP_TIMEOUT` | `30` | Seconds to wait for a remote capabilities document |
+| `LAYER_SERVER_TILE_CACHE_SIZE_MB` | `1024` | Size cap of the on-disk tile cache |
+| `LAYER_SERVER_BLOCK_PRIVATE_NETWORKS` | `false` | Refuse to fetch from loopback, private and link-local addresses; turn on for public deployments |
+
+`layer-server prepare-data` runs the startup steps (databases, Terracotta sync, seeds) once and
+exits; the Docker image runs it at build time when built with `--build-arg PREPARE_DATA=1`.
 
 ## Catalog API
 

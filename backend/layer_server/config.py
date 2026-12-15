@@ -36,6 +36,11 @@ class Settings(BaseSettings):
     tile_timeout: float = 20.0
     #: Most source tiles one output tile may need (guards against huge mosaics).
     max_source_tiles: int = 16
+    #: Most megabytes the tile cache may use; on hosts with an in-memory disk this is RAM.
+    tile_cache_size_mb: int = 1024
+    #: Refuse outbound requests to loopback, private and link-local addresses. Turn on for any
+    #: public deployment, where users can make the server fetch URLs they choose.
+    block_private_networks: bool = False
     #: Largest raster shape read when computing metadata for seeded Terracotta datasets.
     metadata_max_shape: tuple[int, int] = (1024, 1024)
 
