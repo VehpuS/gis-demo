@@ -20,6 +20,9 @@ server, so everything is on one origin. Set `LAYER_SERVER_LOAD_SEEDS=false` to s
 `LAYER_STUDIO_PORT` to use another port. For development, run the backend and frontend directly as
 described in `backend/README.md` and `frontend/README.md`.
 
+The public demo deploys to Google Cloud Run on every merge to `main`; see
+[docs/deploy.md](docs/deploy.md).
+
 ## Layout
 
 | Path | What lives there |

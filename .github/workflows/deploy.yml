@@ -1,0 +1,57 @@
+name: deploy
+
+# Deploys the demo to Google Cloud Run on every push to main (and on demand).
+# One-time setup, and the repository variables it needs, are in docs/deploy.md. Until those
+# variables exist the job is skipped, so forks and fresh clones stay green.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  cloud-run:
+    if: vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # Workload Identity Federation: no long-lived key in GitHub
+    env:
+      REGION: ${{ vars.GCP_REGION || 'us-central1' }}
+      SERVICE: ${{ vars.CLOUD_RUN_SERVICE || 'layer-studio' }}
+      REGISTRY: ${{ vars.GCP_REGION || 'us-central1' }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ vars.ARTIFACT_REPOSITORY || 'layer-studio' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - run: gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+      - name: Build and push images
+        run: |
+          export LAYER_SERVER_IMAGE="$REGISTRY/layer-server:$GITHUB_SHA"
+          export PROXY_IMAGE="$REGISTRY/proxy:$GITHUB_SHA"
+          docker build --build-arg PREPARE_DATA=1 -t "$LAYER_SERVER_IMAGE" backend
+          docker build -f deploy/Dockerfile.proxy -t "$PROXY_IMAGE" .
+          docker push "$LAYER_SERVER_IMAGE"
+          docker push "$PROXY_IMAGE"
+          echo "LAYER_SERVER_IMAGE=$LAYER_SERVER_IMAGE" >> "$GITHUB_ENV"
+          echo "PROXY_IMAGE=$PROXY_IMAGE" >> "$GITHUB_ENV"
+      - name: Deploy
+        run: |
+          envsubst < deploy/cloudrun/service.yaml > service.yaml
+          gcloud run services replace service.yaml --region "$REGION" --project "${{ vars.GCP_PROJECT_ID }}"
+          gcloud run services add-iam-policy-binding "$SERVICE" --region "$REGION" \
+            --project "${{ vars.GCP_PROJECT_ID }}" --member=allUsers --role=roles/run.invoker
+      - name: Smoke test
+        run: |
+          url=$(gcloud run services describe "$SERVICE" --region "$REGION" \
+            --project "${{ vars.GCP_PROJECT_ID }}" --format 'value(status.url)')
+          echo "Deployed to $url" >> "$GITHUB_STEP_SUMMARY"
+          curl -fsS "$url/" | grep -q '<div id="root">'
+          curl -fsS "$url/api/layers?limit=1"
+          curl -fsS "$url/tc/keys"

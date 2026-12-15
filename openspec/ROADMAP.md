@@ -7,6 +7,7 @@ Suggested order for applying the OpenSpec changes. Each phase is usable on its o
 | 1 | `add-layer-catalog` | none |
 | 1 | `add-ogc-raster-bridge` | catalog |
 | 1 | `add-map-workbench` (incl. basemap customization) | catalog, bridge |
+| 1 | `add-cloud-deployment` (Cloud Run, deploy on every merge to main) | workbench |
 | 2 | `add-cross-source-compute` (incl. expression editor and inspector UI) | catalog, bridge, workbench |
 | 2 | `add-vector-sources` | catalog, compute (for zonal stats) |
 | 3 | `add-timeseries-animation` | compute, frontend |
@@ -16,7 +17,8 @@ Suggested order for applying the OpenSpec changes. Each phase is usable on its o
 | any | `add-more-catalog-sources` (more seeds, verification, keyed-source investigations) | catalog, bridge |
 
 Phase 1 is the first demoable milestone: browse free WMS/WMTS and COG layers and stack them on a
-Deck.gl map with a custom basemap.
+Deck.gl map with a custom basemap. It ends with the public deployment, so every later change goes
+live as it merges.
 
 ## Terracotta changes
 

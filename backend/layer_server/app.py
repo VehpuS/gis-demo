@@ -11,7 +11,7 @@ from fastapi import FastAPI
 from starlette.concurrency import run_in_threadpool
 from terracotta.server.flask_api import create_app as create_terracotta_app
 
-from . import __version__, catalog, seeding, terracotta_store
+from . import __version__, catalog, netguard, seeding, terracotta_store
 from .api import router
 from .config import Settings, get_settings
 from .db import make_engine, make_sessionmaker
@@ -28,7 +28,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        async with httpx.AsyncClient(headers={"User-Agent": f"layer-server/{__version__}"}) as http:
+        transport = netguard.GuardedTransport() if settings.block_private_networks else None
+        async with httpx.AsyncClient(
+            headers={"User-Agent": f"layer-server/{__version__}"}, transport=transport
+        ) as http:
             app.state.http = http
             app.state.tiles = TileService(settings, http)
             if settings.load_seeds:

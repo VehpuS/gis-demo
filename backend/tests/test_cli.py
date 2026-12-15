@@ -40,3 +40,22 @@ def test_serve_starts_and_serves_both_apps(tmp_path):
     finally:
         proc.terminate()
         proc.wait(timeout=10)
+
+
+def test_prepare_data_creates_databases_and_exits(tmp_path):
+    env = {
+        **os.environ,
+        "LAYER_SERVER_CATALOG_URL": f"sqlite:///{tmp_path / 'catalog.sqlite'}",
+        "LAYER_SERVER_TERRACOTTA_DB": str(tmp_path / "tc.sqlite"),
+        "LAYER_SERVER_TILE_CACHE_DIR": str(tmp_path / "cache"),
+        "LAYER_SERVER_LOAD_SEEDS": "false",
+    }
+    result = subprocess.run(
+        [sys.executable, "-m", "layer_server.cli", "prepare-data"],
+        env=env,
+        capture_output=True,
+        timeout=120,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert (tmp_path / "catalog.sqlite").exists()
+    assert (tmp_path / "tc.sqlite").exists()
